@@ -36,17 +36,20 @@ function App() {
     setFormStatus("Sending your message...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://fakhar-backend.onrender.com/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: contactForm.name.trim(),
+            email: contactForm.email.trim(),
+            message: contactForm.message.trim(),
+          }),
         },
-        body: JSON.stringify({
-          name: contactForm.name.trim(),
-          email: contactForm.email.trim(),
-          message: contactForm.message.trim(),
-        }),
-      });
+      );
 
       const data = await response.json();
 
@@ -70,7 +73,7 @@ function App() {
 
   // BACKEND CONNECTION TEST
   useEffect(() => {
-    fetch("http://localhost:5000")
+    fetch("https://fakhar-backend.onrender.com")
       .then((response) => response.text())
       .then((data) => console.log(data))
       .catch((error) => console.error("Backend Error:", error));

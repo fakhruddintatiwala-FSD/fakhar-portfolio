@@ -997,3 +997,148 @@ a {
   color: #c084fc;
   font-size: 14px;
 }
+
+/* =================================
+   FAKHAR PREMIUM VISUAL UPGRADE
+================================= */
+
+/* Subtle background grid */
+.portfolio {
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.025) 1px, transparent 1px),
+    radial-gradient(
+      ellipse at 80% 10%,
+      rgba(111, 38, 180, 0.15),
+      transparent 35%
+    );
+  background-size:
+    45px 45px,
+    45px 45px,
+    auto;
+}
+
+/* Premium hero heading */
+.hero h1 {
+  text-shadow: 0 0 35px rgba(168, 85, 247, 0.12);
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, #a855f7, #e9d5ff, #c084fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Animated developer card */
+.hero-card {
+  animation: cardFloat 6s ease-in-out infinite;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.hero-card:hover {
+  border-color: rgba(192, 132, 252, 0.7);
+  box-shadow: 0 20px 80px rgba(168, 85, 247, 0.18);
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(-5deg) translateY(0);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-5deg) translateY(-10px);
+  }
+}
+
+/* Better purple glow */
+.glow-circle {
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.15);
+  }
+}
+
+/* Floating technology badges */
+.floating-tag {
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(168, 85, 247, 0.12);
+}
+
+/* Premium section cards */
+.glass-card {
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.glass-card:hover {
+  box-shadow: 0 15px 45px rgba(168, 85, 247, 0.12);
+}
+
+/* Project visual upgrade */
+.project-visual {
+  transition: 0.35s ease;
+}
+
+.project-card:hover .project-visual {
+  border-color: rgba(192, 132, 252, 0.6);
+  background:
+    radial-gradient(circle at center, rgba(168, 85, 247, 0.5), transparent 70%),
+    #171127;
+}
+
+.project-visual-inner {
+  text-shadow: 0 0 25px rgba(192, 132, 252, 0.5);
+}
+
+/* Buttons */
+.primary-button,
+.secondary-button,
+.nav-button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Selection color */
+::selection {
+  background: #a855f7;
+  color: white;
+}
+
+/* Mobile animation adjustment */
+@media (max-width: 500px) {
+  .hero-card {
+    animation: mobileCardFloat 6s ease-in-out infinite;
+  }
+
+  @keyframes mobileCardFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
